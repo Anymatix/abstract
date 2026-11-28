@@ -1,0 +1,526 @@
+{
+  "elements": {
+    "36ced83c-c0a7-4a42-9a43-3fabbcf5d34f": {
+      "name": "Resolution",
+      "label": "config",
+      "description": "Choose output size preset.",
+      "tags": [
+        "view:toolbar"
+      ],
+      "expression": {
+        "method": "Resolution2D",
+        "args": {
+          "preset": {
+            "value": {
+              "immediate": "manual",
+              "type": "start_resolution_preset"
+            }
+          },
+          "width": {
+            "value": {
+              "immediate": "832",
+              "type": "resolution"
+            }
+          },
+          "height": {
+            "value": {
+              "immediate": "1216",
+              "type": "resolution"
+            }
+          }
+        }
+      },
+      "folded": true
+    },
+    "98c055a0-026b-4baa-8e47-726069540bfa": {
+      "name": "CLIP URL",
+      "label": "advanced",
+      "description": "Text encoder download URL.",
+      "tags": [
+        "name:qwen_3_4b",
+        "base:z-image"
+      ],
+      "expression": {
+        "value": {
+          "immediate": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/08d04455279082882deaabc8d0d09fc914c071e1/split_files/text_encoders/qwen_3_4b.safetensors",
+          "type": "url/text_encoders"
+        }
+      },
+      "folded": true
+    },
+    "e660c783-7ffa-4e8e-b407-8b5a4d474468": {
+      "name": "Fetch CLIP",
+      "label": "advanced",
+      "description": "Download the text encoder.",
+      "expression": {
+        "method": "AnymatixFetcher",
+        "args": {
+          "url": "98c055a0-026b-4baa-8e47-726069540bfa"
+        }
+      },
+      "folded": true
+    },
+    "b2d02e46-2d55-4794-a294-5f083d40eff6": {
+      "name": "Load CLIP",
+      "label": "advanced",
+      "description": "Load the text encoder.",
+      "expression": {
+        "method": "AnymatixCLIPLoader",
+        "args": {
+          "clip_name": "e660c783-7ffa-4e8e-b407-8b5a4d474468"
+        }
+      },
+      "folded": true
+    },
+    "2b6f2629-6f18-42ef-85ab-132c68e8cd2a": {
+      "name": "VAE URL",
+      "label": "advanced",
+      "description": "VAE download URL.",
+      "tags": [
+        "name:ae",
+        "base:z-image"
+      ],
+      "expression": {
+        "value": {
+          "immediate": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/08d04455279082882deaabc8d0d09fc914c071e1/split_files/vae/ae.safetensors",
+          "type": "url/vae"
+        }
+      },
+      "folded": true
+    },
+    "ef3028f4-b15e-45e0-ac0d-b06349999853": {
+      "name": "Fetch VAE",
+      "label": "advanced",
+      "description": "Download the VAE.",
+      "expression": {
+        "method": "AnymatixFetcher",
+        "args": {
+          "url": "2b6f2629-6f18-42ef-85ab-132c68e8cd2a"
+        }
+      },
+      "folded": true
+    },
+    "0b7aca86-61c9-4912-b15a-e7fa1602711d": {
+      "name": "Load VAE",
+      "label": "advanced",
+      "description": "Load the VAE.",
+      "expression": {
+        "method": "AnymatixVAELoader",
+        "args": {
+          "vae_name": "ef3028f4-b15e-45e0-ac0d-b06349999853"
+        }
+      },
+      "folded": true
+    },
+    "55e90e0c-3cb7-448a-9a3e-9a0a917b8526": {
+      "name": "Prompt",
+      "label": "basic",
+      "description": "Describe the image to create.",
+      "expression": {
+        "value": {
+          "immediate": "Abstract photograph of coloured smoke, magenta and electric blue swirling against black, soft and fluid, high-speed flash.",
+          "type": "text"
+        }
+      },
+      "folded": true
+    },
+    "c1f8e1be-028f-45fe-a394-dd7a7f267075": {
+      "name": "Trigger Words",
+      "label": "advanced",
+      "description": "The words the LoRA adds to the prompt: Replace trigger words when it holds any, else the model's own.",
+      "expression": {
+        "method": "LoraTriggerWords",
+        "args": {
+          "lora": "ec872a20-89a8-469a-a682-06f92f89775d",
+          "replace": "a6c3427f-98b0-4cb2-bb0f-8f7949986e71"
+        }
+      },
+      "folded": true
+    },
+    "dc3b7821-4312-48f0-8b0d-395187bb82cd": {
+      "name": "Prompt with Trigger Words",
+      "label": "advanced",
+      "description": "The trigger words, then the prompt. The prompt itself is never rewritten.",
+      "expression": {
+        "method": "TextJoin",
+        "args": {
+          "first": "c1f8e1be-028f-45fe-a394-dd7a7f267075",
+          "second": "55e90e0c-3cb7-448a-9a3e-9a0a917b8526"
+        }
+      },
+      "folded": true
+    },
+    "b05cd5eb-b7de-463d-92a2-17c1bb85ab98": {
+      "name": "Selected Prompt",
+      "label": "advanced",
+      "description": "The prompt, with the LoRA's trigger words or not.",
+      "expression": {
+        "method": "Selector",
+        "args": {
+          "switch": "6d637eb5-faba-457f-90a3-fa9d90966780",
+          "on_false": "55e90e0c-3cb7-448a-9a3e-9a0a917b8526",
+          "on_true": "dc3b7821-4312-48f0-8b0d-395187bb82cd"
+        }
+      },
+      "folded": true
+    },
+    "33ad4fd2-b5a5-43fe-b9b2-f95ad6bc32b8": {
+      "name": "Encode Prompt",
+      "label": "advanced",
+      "description": "Encode the prompt for sampling.",
+      "expression": {
+        "method": "CLIPTextEncode",
+        "args": {
+          "text": "b05cd5eb-b7de-463d-92a2-17c1bb85ab98",
+          "clip": "b2d02e46-2d55-4794-a294-5f083d40eff6"
+        }
+      },
+      "folded": true
+    },
+    "4ebb5ed1-9890-490f-b012-f1cb75497ff9": {
+      "name": "Conditioning Zero Out",
+      "label": "advanced",
+      "description": "Create empty negative conditioning.",
+      "expression": {
+        "method": "ConditioningZeroOut",
+        "args": {
+          "conditioning": "33ad4fd2-b5a5-43fe-b9b2-f95ad6bc32b8"
+        }
+      },
+      "folded": true
+    },
+    "9e7b93e0-1f1e-46f3-8f89-55f02fc6a6be": {
+      "name": "Model",
+      "label": "config",
+      "description": "The model this card runs on.",
+      "tags": [
+        "base:z-image",
+        "kind:diffusion_model",
+        "name:z_image_turbo_bf16"
+      ],
+      "expression": {
+        "value": {
+          "immediate": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/08d04455279082882deaabc8d0d09fc914c071e1/split_files/diffusion_models/z_image_turbo_bf16.safetensors",
+          "type": "url/diffusion_model"
+        }
+      },
+      "folded": true
+    },
+    "6b34b898-ae7a-4af8-841b-bb6f1539b083": {
+      "name": "Fetch Model",
+      "label": "advanced",
+      "description": "Download the diffusion model.",
+      "expression": {
+        "method": "AnymatixFetcher",
+        "args": {
+          "url": "9e7b93e0-1f1e-46f3-8f89-55f02fc6a6be"
+        }
+      },
+      "folded": true
+    },
+    "f4ca224c-be8e-4f8b-b54a-0e6f89220266": {
+      "name": "Load Model",
+      "label": "advanced",
+      "description": "Load the diffusion model.",
+      "expression": {
+        "method": "AnymatixUNETLoader",
+        "args": {
+          "unet_name": "6b34b898-ae7a-4af8-841b-bb6f1539b083"
+        }
+      },
+      "folded": true
+    },
+    "c9f58979-7c4f-42e6-b621-29332dff13b7": {
+      "name": "Batch Size",
+      "label": "hidden",
+      "description": "Deprecated and hidden. Several images per run share one address, so the card can only show one of them and you cannot choose which. Run again instead — each run gives a new seed.",
+      "expression": {
+        "value": {
+          "immediate": "1",
+          "type": "count"
+        }
+      },
+      "folded": true
+    },
+    "da16b12d-e22c-4756-b866-181e1dcb3dbf": {
+      "name": "Empty SD3 Latent Image",
+      "label": "advanced",
+      "description": "Create the starting latent image.",
+      "expression": {
+        "method": "EmptySD3LatentImage",
+        "args": {
+          "width": {
+            "id": "36ced83c-c0a7-4a42-9a43-3fabbcf5d34f",
+            "slot": "width"
+          },
+          "height": {
+            "id": "36ced83c-c0a7-4a42-9a43-3fabbcf5d34f",
+            "slot": "height"
+          },
+          "batch_size": "c9f58979-7c4f-42e6-b621-29332dff13b7"
+        }
+      },
+      "folded": true
+    },
+    "c70699f8-38d1-4c35-9617-a63864bab8f5": {
+      "name": "Shift",
+      "label": "advanced",
+      "description": "Sampling shift for this model.",
+      "expression": {
+        "value": {
+          "immediate": "3",
+          "type": "number"
+        }
+      },
+      "folded": true
+    },
+    "4048f382-0c8a-4988-9528-3a13d64f95df": {
+      "name": "Apply Model Sampling",
+      "label": "advanced",
+      "description": "Apply model-specific sampling settings.",
+      "expression": {
+        "method": "ModelSamplingAuraFlow",
+        "args": {
+          "model": "6df70054-9071-4cc8-ae6e-2382bbbe570d",
+          "shift": "c70699f8-38d1-4c35-9617-a63864bab8f5"
+        }
+      },
+      "folded": true
+    },
+    "8a9a0220-c2ea-4411-8540-9d2acd673c99": {
+      "name": "Seed",
+      "label": "config",
+      "description": "Controls random variation.",
+      "expression": {
+        "value": {
+          "immediate": "1087179864",
+          "type": "seed"
+        }
+      },
+      "folded": true
+    },
+    "45334a2b-a556-4b7d-aebc-d3dd21df31c5": {
+      "name": "Steps",
+      "label": "config",
+      "description": "Number of sampling steps.",
+      "expression": {
+        "value": {
+          "immediate": "9",
+          "type": "count"
+        }
+      },
+      "folded": true
+    },
+    "491ff2dc-1e25-40ae-85fd-c3a24c90881e": {
+      "name": "Guidance",
+      "label": "advanced",
+      "description": "Prompt guidance strength.",
+      "expression": {
+        "value": {
+          "immediate": "1",
+          "type": "cfg"
+        }
+      },
+      "folded": true
+    },
+    "a9b1599b-5ef6-44df-b9cf-ada0c591b6ef": {
+      "name": "Sampler",
+      "label": "advanced",
+      "description": "Sampling algorithm.",
+      "expression": {
+        "value": {
+          "immediate": "res_multistep",
+          "type": "sampler"
+        }
+      },
+      "folded": true
+    },
+    "5d0465b2-011a-45e7-9a9f-751cb481c361": {
+      "name": "Scheduler",
+      "label": "advanced",
+      "description": "Sampling schedule.",
+      "expression": {
+        "value": {
+          "immediate": "simple",
+          "type": "scheduler"
+        }
+      },
+      "folded": true
+    },
+    "4d6a3ca7-bfef-4134-b157-04d0bd4f2cf8": {
+      "name": "Sample Latents",
+      "label": "advanced",
+      "description": "Generate the image latents.",
+      "expression": {
+        "method": "KSampler",
+        "args": {
+          "model": "4048f382-0c8a-4988-9528-3a13d64f95df",
+          "positive": "33ad4fd2-b5a5-43fe-b9b2-f95ad6bc32b8",
+          "negative": "4ebb5ed1-9890-490f-b012-f1cb75497ff9",
+          "latent_image": "da16b12d-e22c-4756-b866-181e1dcb3dbf",
+          "seed": "8a9a0220-c2ea-4411-8540-9d2acd673c99",
+          "steps": "45334a2b-a556-4b7d-aebc-d3dd21df31c5",
+          "cfg": "491ff2dc-1e25-40ae-85fd-c3a24c90881e",
+          "sampler_name": "a9b1599b-5ef6-44df-b9cf-ada0c591b6ef",
+          "scheduler": "5d0465b2-011a-45e7-9a9f-751cb481c361",
+          "denoise": "d5cf3ef6-bf40-4f97-ab8e-7e323d9abd1d"
+        }
+      },
+      "folded": true
+    },
+    "2b1d53e6-cd65-457c-8def-c74c8f9e9657": {
+      "name": "Image",
+      "label": "basic",
+      "description": "Generated image.",
+      "tags": [],
+      "expression": {
+        "method": "VAEDecode",
+        "args": {
+          "samples": "4d6a3ca7-bfef-4134-b157-04d0bd4f2cf8",
+          "vae": "0b7aca86-61c9-4912-b15a-e7fa1602711d"
+        }
+      },
+      "folded": true
+    },
+    "6d637eb5-faba-457f-90a3-fa9d90966780": {
+      "name": "Use LoRA",
+      "label": "config",
+      "description": "Apply a LoRA on top of the base model.",
+      "tags": [
+        "view:toolbar"
+      ],
+      "expression": {
+        "value": {
+          "immediate": "false",
+          "type": "boolean"
+        }
+      },
+      "folded": true
+    },
+    "ec872a20-89a8-469a-a682-06f92f89775d": {
+      "name": "LoRA URL",
+      "label": "basic",
+      "description": "LoRA download URL.",
+      "tags": [
+        "kind:lora",
+        "base:z-image",
+        "view:toolbar"
+      ],
+      "expression": {
+        "value": {
+          "immediate": "https://civitai.com/api/download/models/2487316?type=Model&format=SafeTensor",
+          "type": "url/lora"
+        }
+      },
+      "folded": true
+    },
+    "a4aded1b-7b6f-48c5-b6fc-6ae51a0108b5": {
+      "name": "LoRA Strength",
+      "label": "config",
+      "description": "How strongly the LoRA is applied.",
+      "expression": {
+        "value": {
+          "immediate": "1",
+          "type": "strength"
+        }
+      },
+      "folded": true
+    },
+    "a6c3427f-98b0-4cb2-bb0f-8f7949986e71": {
+      "name": "Replace trigger words",
+      "label": "config",
+      "description": "Leave empty to use the model's own trigger words.",
+      "expression": {
+        "value": {
+          "immediate": "",
+          "type": "text"
+        }
+      },
+      "folded": true
+    },
+    "17e9c29d-3319-4824-958c-4efae2e2d081": {
+      "name": "Fetch LoRA",
+      "label": "advanced",
+      "description": "Download the LoRA.",
+      "tags": [],
+      "expression": {
+        "method": "AnymatixFetcher",
+        "args": {
+          "url": "ec872a20-89a8-469a-a682-06f92f89775d"
+        }
+      },
+      "folded": true
+    },
+    "a6e2109b-0eab-434f-96b4-540be0d0563d": {
+      "name": "Apply LoRA",
+      "label": "advanced",
+      "description": "Apply the LoRA to the model.",
+      "tags": [],
+      "expression": {
+        "method": "AnymatixLoraLoaderModelOnly",
+        "args": {
+          "model": "f4ca224c-be8e-4f8b-b54a-0e6f89220266",
+          "lora_name": "17e9c29d-3319-4824-958c-4efae2e2d081",
+          "strength_model": "a4aded1b-7b6f-48c5-b6fc-6ae51a0108b5"
+        }
+      },
+      "folded": true
+    },
+    "6df70054-9071-4cc8-ae6e-2382bbbe570d": {
+      "name": "Selected Model",
+      "label": "advanced",
+      "description": "The model, with the LoRA applied or not.",
+      "tags": [],
+      "expression": {
+        "method": "Selector",
+        "args": {
+          "switch": "6d637eb5-faba-457f-90a3-fa9d90966780",
+          "on_false": "f4ca224c-be8e-4f8b-b54a-0e6f89220266",
+          "on_true": "a6e2109b-0eab-434f-96b4-540be0d0563d"
+        }
+      },
+      "folded": true
+    },
+    "d5cf3ef6-bf40-4f97-ab8e-7e323d9abd1d": {
+      "name": "Denoise",
+      "label": "advanced",
+      "description": "How strongly to redraw the latent.",
+      "tags": [],
+      "expression": {
+        "value": {
+          "immediate": "1",
+          "type": "strength"
+        }
+      },
+      "folded": true
+    },
+    "89e7df44-1d90-4c9f-9333-bb2e80ff9798": {
+      "name": "Image",
+      "description": "Generated image.",
+      "tags": [
+        "view:output"
+      ],
+      "expression": {
+        "method": "ViewImage",
+        "args": {
+          "image": "2b1d53e6-cd65-457c-8def-c74c8f9e9657"
+        }
+      },
+      "folded": true
+    }
+  },
+  "name": "Smoke and colour",
+  "tags": [
+    "quality:5",
+    "speed:5",
+    "is:simple"
+  ],
+  "guide": "# z-image turbo\n\nA modern model that reads plain description. It runs on mid-size machines and is quite fast: the one to reach for in everyday tasks.\n\n**Why this one** — it is the quickest full-quality path in the library: nine\nsteps at Guidance 1, so there is no second pass per step and no negative\nprompt to write. It is the right default for exploring, for iterating on a\ncomposition, and for anything you will run twenty times before you keep one.\n\n**Why not** — being distilled is also its limit. Guidance is pinned at 1, so\nwhen it misreads you there is no adherence dial to turn: your only lever is\nthe wording. There is no negative prompt to suppress something you do not\nwant, and the LoRA ecosystem for z-image is small next to SD 1.5 or SDXL. For legible text inside the picture use **Qwen Image 2.1**; for drawn and anime work\nuse **NetaYume Lumina**.\n\n## How to prompt it\n\nWrite one flowing description, not a list of tags. z-image follows sentences.\n\nPut things in this order and it rarely misreads you:\n\n1. **who or what** — \"a young woman\", \"a glass bottle on wet stone\"\n2. **where** — the setting, in a phrase\n3. **light** — this is the lever that makes an image look expensive\n4. **camera** — \"85mm\", \"shallow depth of field\", \"shot from below\"\n\nSkip the quality words. \"masterpiece, best quality, 8k\" does nothing here;\nthe model is not tag-trained. Describing the light does far more.\n\n## Guidance stays at 1\n\nThis is a turbo model: it is distilled to run without classifier-free\nguidance. Raising Guidance will not sharpen prompt adherence, it will burn\nthe image. Leave it, and change the words instead.\n\n## What to turn first\n\n- **Steps** — 9 is the sweet spot. Below 6 the image falls apart; above 15\n  costs time and gives almost nothing.\n- **Seed** — the rerun button reseeds. When a composition is nearly right,\n  rerun a few times before touching anything else.\n- **Guidance** stays at 1, whatever your instinct says.\n",
+  "subtitle": "z-image turbo",
+  "mainTag": "library",
+  "default": false,
+  "collapsed": true,
+  "mtime": 1795854759428,
+  "external": true,
+  "sortMtime": 1795854462906
+}

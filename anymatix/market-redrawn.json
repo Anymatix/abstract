@@ -1,0 +1,287 @@
+{
+  "elements": {
+    "d709ea65-473f-42b9-8894-3110ca1ea354": {
+      "name": "Image",
+      "label": "basic",
+      "description": "Input image.",
+      "tags": [],
+      "expression": {
+        "value": {
+          "hash": "44e6031eb2a9194daceb0d68c6a2b88de813d25f5ba38598678b5ddd54dc0247",
+          "type": "image/png"
+        }
+      },
+      "folded": true
+    },
+    "c400aa32-648e-4f18-806c-4d72c76a9b2e": {
+      "name": "Prompt (Optional)",
+      "label": "config",
+      "description": "Optional prompt.",
+      "expression": {
+        "value": {
+          "immediate": "abstract gouache, bold flat shapes of colour",
+          "type": "text"
+        }
+      },
+      "folded": true
+    },
+    "34c897bb-b884-4c61-88ca-b85efb5aad3b": {
+      "name": "Seed",
+      "label": "config",
+      "description": "Controls random variation.",
+      "expression": {
+        "value": {
+          "immediate": "2937425685804500",
+          "type": "seed"
+        }
+      },
+      "folded": true
+    },
+    "13029999-8258-4c4d-bdcb-83f2758b266e": {
+      "name": "Checkpoint URL",
+      "label": "advanced",
+      "tags": [
+        "base:sd-1.5"
+      ],
+      "expression": {
+        "value": {
+          "immediate": "https://civitai.com/api/download/models/143906?type=Model&format=SafeTensor&size=pruned&fp=fp16",
+          "type": "url/checkpoint"
+        }
+      },
+      "folded": true
+    },
+    "aa6edb6c-e777-4af6-85e8-6ac81099374f": {
+      "name": "Width",
+      "label": "config",
+      "description": "Output width.",
+      "expression": {
+        "value": {
+          "immediate": "512",
+          "type": "resolution"
+        }
+      },
+      "folded": true
+    },
+    "d9bc2935-1978-44e7-8a94-1d267e891215": {
+      "name": "Height",
+      "label": "config",
+      "description": "Output height.",
+      "expression": {
+        "value": {
+          "immediate": "512",
+          "type": "resolution"
+        }
+      },
+      "folded": true
+    },
+    "dc87e10d-9056-46ed-9344-4a0023a71c21": {
+      "name": "Steps",
+      "label": "config",
+      "description": "Number of sampling steps.",
+      "expression": {
+        "value": {
+          "immediate": "15",
+          "type": "count"
+        }
+      },
+      "folded": true
+    },
+    "84712e1b-2dde-4950-b344-e1dde3ac2062": {
+      "name": "Negative Prompt",
+      "label": "config",
+      "description": "Describe what to avoid.",
+      "expression": {
+        "value": {
+          "immediate": "ugly, deformed, cartoon, text, overlay",
+          "type": "text"
+        }
+      },
+      "folded": true
+    },
+    "ec8355b9-7a74-45ad-9f0b-49074a1d434a": {
+      "name": "Sampler",
+      "label": "advanced",
+      "expression": {
+        "value": {
+          "immediate": "euler",
+          "type": "sampler"
+        }
+      },
+      "folded": true
+    },
+    "9af1e023-1a3d-4e52-b65e-e276ef2f82f7": {
+      "name": "Scheduler",
+      "label": "advanced",
+      "expression": {
+        "value": {
+          "immediate": "normal",
+          "type": "scheduler"
+        }
+      },
+      "folded": true
+    },
+    "8cb4723a-01b9-498b-a81b-831d079c0fad": {
+      "name": "Guidance",
+      "label": "advanced",
+      "expression": {
+        "value": {
+          "immediate": "1",
+          "type": "cfg"
+        }
+      },
+      "folded": true
+    },
+    "16b8ffd6-d62a-42e7-b29a-47ed4931d13f": {
+      "name": "Strength",
+      "label": "advanced",
+      "expression": {
+        "value": {
+          "immediate": "0.7",
+          "type": "strength"
+        }
+      },
+      "folded": true
+    },
+    "f02129fa-0860-406c-b30c-407b8da59fdf": {
+      "name": "Fetch Checkpoint",
+      "label": "advanced",
+      "expression": {
+        "method": "AnymatixFetcher",
+        "args": {
+          "url": "13029999-8258-4c4d-bdcb-83f2758b266e"
+        }
+      },
+      "folded": true
+    },
+    "4a7b0d0a-908a-4032-8074-92000065c877": {
+      "name": "Load Checkpoint",
+      "label": "advanced",
+      "expression": {
+        "method": "AnymatixCheckpointLoader",
+        "args": {
+          "ckpt_name": "f02129fa-0860-406c-b30c-407b8da59fdf"
+        }
+      },
+      "folded": true
+    },
+    "c8c427d3-b65c-4cfe-8b06-a2dfa1382d5f": {
+      "name": "Encode Positive Prompt",
+      "label": "advanced",
+      "expression": {
+        "method": "CLIPTextEncode",
+        "args": {
+          "text": "c400aa32-648e-4f18-806c-4d72c76a9b2e",
+          "clip": {
+            "id": "4a7b0d0a-908a-4032-8074-92000065c877",
+            "slot": "clip"
+          }
+        }
+      },
+      "folded": true
+    },
+    "1bb9638e-e11a-4525-93a5-3e2290d0835e": {
+      "name": "Encode Negative Prompt",
+      "label": "advanced",
+      "expression": {
+        "method": "CLIPTextEncode",
+        "args": {
+          "text": "84712e1b-2dde-4950-b344-e1dde3ac2062",
+          "clip": {
+            "id": "4a7b0d0a-908a-4032-8074-92000065c877",
+            "slot": "clip"
+          }
+        }
+      },
+      "folded": true
+    },
+    "ce988501-d896-482c-b640-409d71d1abae": {
+      "name": "Encode Image",
+      "label": "advanced",
+      "expression": {
+        "method": "VAEEncode",
+        "args": {
+          "pixels": "d709ea65-473f-42b9-8894-3110ca1ea354",
+          "vae": {
+            "id": "4a7b0d0a-908a-4032-8074-92000065c877",
+            "slot": "vae"
+          }
+        }
+      },
+      "folded": true
+    },
+    "d7d22bc0-64f8-4558-a821-8566855a3e92": {
+      "name": "Sample Latents",
+      "label": "advanced",
+      "expression": {
+        "method": "KSampler",
+        "args": {
+          "positive": "c8c427d3-b65c-4cfe-8b06-a2dfa1382d5f",
+          "negative": "1bb9638e-e11a-4525-93a5-3e2290d0835e",
+          "seed": "34c897bb-b884-4c61-88ca-b85efb5aad3b",
+          "model": {
+            "id": "4a7b0d0a-908a-4032-8074-92000065c877",
+            "slot": "model"
+          },
+          "latent_image": "ce988501-d896-482c-b640-409d71d1abae",
+          "steps": "dc87e10d-9056-46ed-9344-4a0023a71c21",
+          "cfg": "8cb4723a-01b9-498b-a81b-831d079c0fad",
+          "sampler_name": "ec8355b9-7a74-45ad-9f0b-49074a1d434a",
+          "scheduler": "9af1e023-1a3d-4e52-b65e-e276ef2f82f7",
+          "denoise": "16b8ffd6-d62a-42e7-b29a-47ed4931d13f"
+        }
+      },
+      "folded": true
+    },
+    "2925569e-90b1-478e-a647-4b6a009f9289": {
+      "name": "Image",
+      "label": "basic",
+      "description": "Input image.",
+      "tags": [],
+      "expression": {
+        "method": "VAEDecode",
+        "args": {
+          "samples": "d7d22bc0-64f8-4558-a821-8566855a3e92",
+          "vae": {
+            "id": "4a7b0d0a-908a-4032-8074-92000065c877",
+            "slot": "vae"
+          }
+        }
+      },
+      "folded": true
+    },
+    "4f1b0238-42bc-450c-9389-1ab07d2eda25": {
+      "name": "Image",
+      "description": "Input image.",
+      "tags": [
+        "view:output"
+      ],
+      "expression": {
+        "method": "ViewImage",
+        "args": {
+          "image": "2925569e-90b1-478e-a647-4b6a009f9289"
+        }
+      },
+      "folded": true
+    }
+  },
+  "name": "Market, redrawn",
+  "tags": [
+    "base:sd-1.5"
+  ],
+  "guide": "# Mind blur\n\nRedraw an image loosely: it re-encodes what you give it and re-samples at 70%\nstrength, so the composition survives while the surface is reinvented. Good for\nsoftening a photo into something painterly.\n\n## Strength is the whole control\n\n**Strength** is how much of the original is thrown away before redrawing.\n\n- **0.3–0.4** — a light pass; the photograph is still a photograph.\n- **0.7** — as shipped. Layout and colour survive, detail is reinvented.\n- **0.9+** — barely related to what you put in.\n\n## The prompt is optional, and empty\n\n**Prompt (Optional)** ships blank, and blank is a real setting here: with no\nwords, the model redraws using only what it sees. Add a phrase and it will pull\nthe redraw toward it — `oil painting, visible brushwork` or `soft focus,\npastel` are the kind of thing this card answers well.\n\nThe **Negative Prompt** is filled in and still applies.\n\n## What to turn first\n\n- **Strength** — the only dial that changes the character of the output.\n- **Prompt (Optional)** — leave empty for a pure redraw, add a style phrase to\n  steer it.\n- **Seed** — the redraw varies with it; rerun rather than re-tune.\n",
+  "quality": [
+    {
+      "measure": "image.input-adherence",
+      "reference": "4cdcccb1-7678-462a-936c-11d6228c811e",
+      "floor": 0.5
+    }
+  ],
+  "mainTag": "library",
+  "default": false,
+  "collapsed": true,
+  "mtime": 1795854850422,
+  "external": true,
+  "sortMtime": 1795854549272,
+  "subtitle": "Mind blur"
+}
