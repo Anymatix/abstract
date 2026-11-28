@@ -1,15 +1,5 @@
-# Anymatix BYOM — Bring Your Own Magic
+# Abstract
 
-Share workflow collections with the Anymatix community.
+Ink in water, glass and light, colour fields and op-art, and photographs redrawn into paint. Made with z-image turbo, Qwen Image 2.1 and Mind blur.
 
-Place your workflow JSON files in the `anymatix/` folder. The Anymatix app imports only those files — nothing else runs automatically.
-
-See [PROGRAMMING_MANUAL.md](./PROGRAMMING_MANUAL.md) for a plain-language guide.
-
-## Quick start
-
-1. Fork this repository on GitHub.
-2. Edit or add files under `anymatix/*.json`.
-3. Other users discover your fork in Anymatix → Collections → Community Collections → **Follow**.
-
-Official Anymatix collections ship inside the app. This repository is the template for **community** collections.
+${TAIL:-Every picture here is a card you can open, run and change in [Anymatix](https://anymatix.com).} Follow the collection in Anymatix → Collections → Discover.
