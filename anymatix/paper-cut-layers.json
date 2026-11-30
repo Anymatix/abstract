@@ -65,7 +65,7 @@
       "description": "Controls random variation.",
       "expression": {
         "value": {
-          "immediate": "4407",
+          "immediate": "70101",
           "type": "seed"
         }
       },
@@ -315,7 +315,7 @@
   "subtitle": "Qwen Image 2.1",
   "default": false,
   "collapsed": true,
-  "mtime": 1796021297336,
+  "mtime": 1796042372159,
   "external": true,
   "sortMtime": 1795855777478
 }

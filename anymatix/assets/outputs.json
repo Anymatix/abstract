@@ -79,7 +79,7 @@
   "anymatix/paper-cut-layers.json": [
     {
       "item": "fe0f1767-9d8b-456d-9eb6-ac68a418a9c3",
-      "hash": "cc2d9c0a7fe38012c04b343c3bd15cdcc3fcd46077a44d41642cef18f4ab76ee",
+      "hash": "ee4ae55aa7cee8b5b9cefc3363224bfb7bdc41bbec411edfcbeefd9cdb5e2df1",
       "type": "image"
     }
   ],
@@ -87,13 +87,6 @@
     {
       "item": "89e7df44-1d90-4c9f-9333-bb2e80ff9798",
       "hash": "85f900a1bfeacbc509eb487a65c0957fa5077842fd0f15bfcc45b8a253b96ce0",
-      "type": "image"
-    }
-  ],
-  "anymatix/wave-lines.json": [
-    {
-      "item": "912f1424-43e0-43b2-bbe3-62d6c876f2b3",
-      "hash": "408f4c0347f58ef2e38a8e4674a52d7729d81e61eb68dc645377bacbc5702145",
       "type": "image"
     }
   ]
