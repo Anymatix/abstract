@@ -10,7 +10,8 @@
           "type": "text"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 1
     },
     "5596a5fb-db1d-4415-b60e-ac626bea6921": {
       "name": "Resolution",
@@ -42,7 +43,8 @@
           }
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 2
     },
     "f5bb3836-63ef-4e53-90fe-9c4b443b36d5": {
       "name": "Negative Prompt",
@@ -54,7 +56,8 @@
           "type": "text"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 3
     },
     "92c89448-f9fe-491f-8e7b-de200b39ae2a": {
       "name": "Seed",
@@ -62,11 +65,12 @@
       "description": "Controls random variation.",
       "expression": {
         "value": {
-          "immediate": "733114857276099",
+          "immediate": "4407",
           "type": "seed"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 4
     },
     "a59d6fa1-ed1b-49ab-b3e0-bdb103e255e0": {
       "name": "Steps",
@@ -78,7 +82,8 @@
           "type": "count"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 5
     },
     "ffc95903-6e46-4b1e-beeb-def5ebab33f6": {
       "name": "Guidance",
@@ -90,7 +95,8 @@
           "type": "cfg"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 6
     },
     "e4df732a-8061-4f08-81fa-015718b4a750": {
       "name": "Use LoRA",
@@ -105,7 +111,8 @@
           "type": "boolean"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 7
     },
     "cff62c78-a9c6-4e60-b5d5-bb6af4c6df81": {
       "name": "LoRA URL",
@@ -122,7 +129,8 @@
           "type": "url/lora"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 8
     },
     "9388856a-8f00-48a1-ad89-802ca335df78": {
       "name": "LoRA Strength",
@@ -134,7 +142,8 @@
           "type": "strength"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 9
     },
     "a468a0e6-c3d5-4ae4-97ad-6a3230507b3a": {
       "name": "Replace trigger words",
@@ -146,7 +155,8 @@
           "type": "text"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 10
     },
     "58c2d0eb-11eb-4936-9cd1-4d785d72b14d": {
       "name": "Encoder Resolution",
@@ -161,7 +171,8 @@
           "type": "count"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 11
     },
     "5ab36792-4816-47c9-8b8f-77ca2c25b009": {
       "name": "Model",
@@ -179,7 +190,8 @@
           "type": "url/diffusion_model"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 12
     },
     "e70c915b-79dd-47f1-99bd-eebd96c528f8": {
       "name": "CLIP URL",
@@ -194,7 +206,8 @@
           "type": "url/text_encoders"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 13
     },
     "bbcde4e1-2a45-45bb-911f-993c6a08a18b": {
       "name": "CLIP Type",
@@ -205,7 +218,8 @@
           "type": "cliptype"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 14
     },
     "34e46b4e-456b-4adb-b66c-6e37783c542a": {
       "name": "VAE URL",
@@ -220,7 +234,8 @@
           "type": "url/vae"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 15
     },
     "2bef46c6-113e-40cd-9359-fce264fab32e": {
       "name": "Denoise",
@@ -231,7 +246,8 @@
           "type": "strength"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 16
     },
     "fe0f1767-9d8b-456d-9eb6-ac68a418a9c3": {
       "name": "Qwen Image 2.1",
@@ -266,7 +282,8 @@
           "denoise": "2bef46c6-113e-40cd-9359-fce264fab32e"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 17
     },
     "e6beb61d-7592-445f-8ae6-a96f0e076243": {
       "name": "LoRA: Look Development Pack",
@@ -283,7 +300,8 @@
           "type": "url/lora"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 18
     }
   },
   "name": "Paper cut layers",
@@ -297,7 +315,7 @@
   "subtitle": "Qwen Image 2.1",
   "default": false,
   "collapsed": true,
-  "mtime": 1795856240554,
+  "mtime": 1796021297336,
   "external": true,
   "sortMtime": 1795855777478
 }

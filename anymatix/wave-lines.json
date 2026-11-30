@@ -10,7 +10,8 @@
           "type": "text"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 1
     },
     "c0375503-42fb-4c2d-a962-3c786ed0352c": {
       "name": "Resolution",
@@ -42,7 +43,8 @@
           }
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 2
     },
     "d5c14443-d58d-4e7f-a9c9-36a7a801cb93": {
       "name": "Negative Prompt",
@@ -54,7 +56,8 @@
           "type": "text"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 3
     },
     "d15e1e90-d41e-43a5-9f13-16ebed756d53": {
       "name": "Seed",
@@ -62,11 +65,12 @@
       "description": "Controls random variation.",
       "expression": {
         "value": {
-          "immediate": "733114857276099",
+          "immediate": "5519",
           "type": "seed"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 4
     },
     "e07ab353-28f6-4f08-b906-6a13a63eb23c": {
       "name": "Steps",
@@ -78,7 +82,8 @@
           "type": "count"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 5
     },
     "6cf76985-dad8-4f23-b350-53699c10e6e0": {
       "name": "Guidance",
@@ -90,7 +95,8 @@
           "type": "cfg"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 6
     },
     "b9c4fe51-2e81-4095-ac45-2418208ff871": {
       "name": "Use LoRA",
@@ -105,7 +111,8 @@
           "type": "boolean"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 7
     },
     "d701f497-3162-454a-8ef4-12a218073c48": {
       "name": "LoRA URL",
@@ -122,7 +129,8 @@
           "type": "url/lora"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 8
     },
     "933bd038-38d3-4e31-a9e5-0fa4aad663b2": {
       "name": "LoRA Strength",
@@ -134,7 +142,8 @@
           "type": "strength"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 9
     },
     "25731c40-04a6-4c0e-9d64-e5d39693bae9": {
       "name": "Replace trigger words",
@@ -146,7 +155,8 @@
           "type": "text"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 10
     },
     "4f592af8-9f9c-4a68-906c-7e49bddf2df1": {
       "name": "Encoder Resolution",
@@ -161,7 +171,8 @@
           "type": "count"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 11
     },
     "174946c7-f7cf-4ad4-b78c-8db1265635c3": {
       "name": "Model",
@@ -179,7 +190,8 @@
           "type": "url/diffusion_model"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 12
     },
     "75242c63-df44-440b-a055-4165aec661f0": {
       "name": "CLIP URL",
@@ -194,7 +206,8 @@
           "type": "url/text_encoders"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 13
     },
     "dff5a7e8-4c76-4266-95e5-0ec0a44889f5": {
       "name": "CLIP Type",
@@ -205,7 +218,8 @@
           "type": "cliptype"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 14
     },
     "54729a7d-cdd5-411c-bd42-c45dd280ce27": {
       "name": "VAE URL",
@@ -220,7 +234,8 @@
           "type": "url/vae"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 15
     },
     "f124e363-89c2-46f6-bd77-a97d0cf1dfb8": {
       "name": "Denoise",
@@ -231,7 +246,8 @@
           "type": "strength"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 16
     },
     "912f1424-43e0-43b2-bbe3-62d6c876f2b3": {
       "name": "Qwen Image 2.1",
@@ -266,7 +282,8 @@
           "denoise": "f124e363-89c2-46f6-bd77-a97d0cf1dfb8"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 17
     },
     "41bd9f82-0143-4bd4-b05b-6158a6cf3c29": {
       "name": "LoRA: Look Development Pack",
@@ -283,7 +300,8 @@
           "type": "url/lora"
         }
       },
-      "folded": true
+      "folded": true,
+      "sortMtime": 18
     }
   },
   "name": "Wave lines",
@@ -297,7 +315,7 @@
   "subtitle": "Qwen Image 2.1",
   "default": false,
   "collapsed": true,
-  "mtime": 1795854793490,
+  "mtime": 1796021308201,
   "external": true,
   "sortMtime": 1795854495348
 }
